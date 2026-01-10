@@ -1,7 +1,13 @@
 <%= form_with model: @task do |f| %>
   <%= f.label :title %>
   <%= f.text_field :title %>
+  <% if @task.errors[:title] %>
+    <p> <%= @task.errors[:title].join %> </p>
+  <% end %>
   <%= f.label :details %>
   <%= f.text_field :details %>
+  <% if @task.errors[:details] %>
+    <p> <%= @task.errors[:details].join %> </p>
+  <% end %>
   <%= f.submit %>
 <% end %>
